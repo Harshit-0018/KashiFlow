@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env*
+private/
+*.sqlite*
+data/*
+!data/observations.csv
+!data/sites.geojson
+!data/context.csv
+.DS_Store
