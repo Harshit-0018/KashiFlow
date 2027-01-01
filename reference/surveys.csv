@@ -1,0 +1,141 @@
+source,location,category,count,published_total,check_total
+cdp,Sigra,truck,69,72809,match
+cdp,Sigra,bus,221,72809,match
+cdp,Sigra,tractor,60,72809,match
+cdp,Sigra,bullock_cart,26,72809,match
+cdp,Sigra,jeep,1594,72809,match
+cdp,Sigra,car,3942,72809,match
+cdp,Sigra,auto_rickshaw,7302,72809,match
+cdp,Sigra,rickshaw,12824,72809,match
+cdp,Sigra,two_wheeler,22732,72809,match
+cdp,Sigra,cycle,24039,72809,match
+cdp,Dharamshala,truck,1226,53644,match
+cdp,Dharamshala,bus,886,53644,match
+cdp,Dharamshala,tractor,225,53644,match
+cdp,Dharamshala,bullock_cart,214,53644,match
+cdp,Dharamshala,jeep,2154,53644,match
+cdp,Dharamshala,car,2303,53644,match
+cdp,Dharamshala,auto_rickshaw,12017,53644,match
+cdp,Dharamshala,rickshaw,10073,53644,match
+cdp,Dharamshala,two_wheeler,13253,53644,match
+cdp,Dharamshala,cycle,11293,53644,match
+cdp,Rathyatra,truck,12,70994,mismatch
+cdp,Rathyatra,bus,203,70994,mismatch
+cdp,Rathyatra,tractor,10,70994,mismatch
+cdp,Rathyatra,bullock_cart,8,70994,mismatch
+cdp,Rathyatra,jeep,1508,70994,mismatch
+cdp,Rathyatra,car,3044,70994,mismatch
+cdp,Rathyatra,auto_rickshaw,8248,70994,mismatch
+cdp,Rathyatra,rickshaw,12354,70994,mismatch
+cdp,Rathyatra,two_wheeler,2519,70994,mismatch
+cdp,Rathyatra,cycle,20417,70994,mismatch
+cdp,Gurubagh,truck,25,43110,match
+cdp,Gurubagh,bus,75,43110,match
+cdp,Gurubagh,tractor,18,43110,match
+cdp,Gurubagh,bullock_cart,12,43110,match
+cdp,Gurubagh,jeep,918,43110,match
+cdp,Gurubagh,car,2893,43110,match
+cdp,Gurubagh,auto_rickshaw,4801,43110,match
+cdp,Gurubagh,rickshaw,9089,43110,match
+cdp,Gurubagh,two_wheeler,12017,43110,match
+cdp,Gurubagh,cycle,13262,43110,match
+cdp,Kamachha,truck,30,44346,match
+cdp,Kamachha,bus,117,44346,match
+cdp,Kamachha,tractor,15,44346,match
+cdp,Kamachha,bullock_cart,14,44346,match
+cdp,Kamachha,jeep,1240,44346,match
+cdp,Kamachha,car,2318,44346,match
+cdp,Kamachha,auto_rickshaw,5086,44346,match
+cdp,Kamachha,rickshaw,5118,44346,match
+cdp,Kamachha,two_wheeler,15413,44346,match
+cdp,Kamachha,cycle,14995,44346,match
+cdp,Lahurabir,truck,147,97270,match
+cdp,Lahurabir,bus,142,97270,match
+cdp,Lahurabir,tractor,47,97270,match
+cdp,Lahurabir,bullock_cart,33,97270,match
+cdp,Lahurabir,jeep,931,97270,match
+cdp,Lahurabir,car,2316,97270,match
+cdp,Lahurabir,auto_rickshaw,10269,97270,match
+cdp,Lahurabir,rickshaw,20069,97270,match
+cdp,Lahurabir,two_wheeler,30871,97270,match
+cdp,Lahurabir,cycle,32445,97270,match
+cdp,Beniabagh,truck,67,60140,match
+cdp,Beniabagh,bus,86,60140,match
+cdp,Beniabagh,tractor,39,60140,match
+cdp,Beniabagh,bullock_cart,34,60140,match
+cdp,Beniabagh,jeep,392,60140,match
+cdp,Beniabagh,car,854,60140,match
+cdp,Beniabagh,auto_rickshaw,3340,60140,match
+cdp,Beniabagh,rickshaw,22847,60140,match
+cdp,Beniabagh,two_wheeler,13551,60140,match
+cdp,Beniabagh,cycle,18930,60140,match
+cdp,Ramapura,truck,30,86399,match
+cdp,Ramapura,bus,48,86399,match
+cdp,Ramapura,tractor,19,86399,match
+cdp,Ramapura,bullock_cart,26,86399,match
+cdp,Ramapura,jeep,1198,86399,match
+cdp,Ramapura,car,727,86399,match
+cdp,Ramapura,auto_rickshaw,2549,86399,match
+cdp,Ramapura,rickshaw,27001,86399,match
+cdp,Ramapura,two_wheeler,23759,86399,match
+cdp,Ramapura,cycle,31042,86399,match
+cdp,Gadaulia,truck,28,63016,match
+cdp,Gadaulia,bus,23,63016,match
+cdp,Gadaulia,tractor,6,63016,match
+cdp,Gadaulia,bullock_cart,6,63016,match
+cdp,Gadaulia,jeep,793,63016,match
+cdp,Gadaulia,car,1192,63016,match
+cdp,Gadaulia,auto_rickshaw,445,63016,match
+cdp,Gadaulia,rickshaw,23703,63016,match
+cdp,Gadaulia,two_wheeler,17459,63016,match
+cdp,Gadaulia,cycle,19361,63016,match
+cdp,Maidagin,truck,71,63936,mismatch
+cdp,Maidagin,bus,134,63936,mismatch
+cdp,Maidagin,tractor,40,63936,mismatch
+cdp,Maidagin,bullock_cart,212,63936,mismatch
+cdp,Maidagin,jeep,909,63936,mismatch
+cdp,Maidagin,car,1297,63936,mismatch
+cdp,Maidagin,auto_rickshaw,7175,63936,mismatch
+cdp,Maidagin,rickshaw,19529,63936,mismatch
+cdp,Maidagin,two_wheeler,16512,63936,mismatch
+cdp,Maidagin,cycle,18356,63936,mismatch
+cdp,Nadesar,truck,58,31498,match
+cdp,Nadesar,bus,86,31498,match
+cdp,Nadesar,tractor,28,31498,match
+cdp,Nadesar,bullock_cart,1,31498,match
+cdp,Nadesar,jeep,1019,31498,match
+cdp,Nadesar,car,620,31498,match
+cdp,Nadesar,auto_rickshaw,3675,31498,match
+cdp,Nadesar,rickshaw,1992,31498,match
+cdp,Nadesar,two_wheeler,12502,31498,match
+cdp,Nadesar,cycle,11517,31498,match
+cdp,Andhra Pul,truck,1175,72766,mismatch
+cdp,Andhra Pul,bus,1612,72766,mismatch
+cdp,Andhra Pul,tractor,272,72766,mismatch
+cdp,Andhra Pul,bullock_cart,108,72766,mismatch
+cdp,Andhra Pul,jeep,4300,72766,mismatch
+cdp,Andhra Pul,car,4650,72766,mismatch
+cdp,Andhra Pul,auto_rickshaw,10966,72766,mismatch
+cdp,Andhra Pul,rickshaw,9390,72766,mismatch
+cdp,Andhra Pul,two_wheeler,20642,72766,mismatch
+cdp,Andhra Pul,cycle,20332,72766,mismatch
+cdp,Englishiya,truck,49,39043,mismatch
+cdp,Englishiya,bus,21,39043,mismatch
+cdp,Englishiya,tractor,38,39043,mismatch
+cdp,Englishiya,bullock_cart,46,39043,mismatch
+cdp,Englishiya,jeep,662,39043,mismatch
+cdp,Englishiya,car,998,39043,mismatch
+cdp,Englishiya,auto_rickshaw,4717,39043,mismatch
+cdp,Englishiya,rickshaw,5194,39043,mismatch
+cdp,Englishiya,two_wheeler,10510,39043,mismatch
+cdp,Englishiya,cycle,13044,39043,mismatch
+jica,VMC Road,mixed_including_pedestrians,16492,,no_published_total
+jica,VMC Road,motor_three_wheeler,1063,,no_published_total
+jica,VMC Road,car_jeep,961,,no_published_total
+jica,VMC Road,small_goods,259,,no_published_total
+jica,VMC Road,heavy,224,,no_published_total
+jica,Sigra Crossing,mixed_including_pedestrians,63021,,no_published_total
+jica,Sigra Crossing,motor_three_wheeler,29161,,no_published_total
+jica,Sigra Crossing,car_jeep,21745,,no_published_total
+jica,Sigra Crossing,small_goods,876,,no_published_total
+jica,Sigra Crossing,heavy,585,,no_published_total

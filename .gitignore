@@ -4,7 +4,14 @@ __pycache__/
 private/
 *.sqlite*
 data/*
-!data/observations.csv
 !data/sites.geojson
-!data/context.csv
 .DS_Store
+observations*.csv
+context*.csv
+labelled*.csv
+*.sqlite3*
+*.db
+*.dta
+*.csv.gz
+!data/observations.csv
+!data/context.csv
