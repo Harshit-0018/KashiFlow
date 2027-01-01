@@ -14,6 +14,7 @@ def render(doc):
 
 if __name__ == "__main__":
     html = read("src/template.html").replace("{{MAP}}",read("assets/pilot.svg"))
+    html = html.replace("{{PROFILE}}",read("assets/profile.svg"))
     html = html.replace("{{SCRIPT}}",read("src/scenario.js"))
     for doc in ("winner","plan"):
         html = html.replace("{{"+doc+"}}",render(doc))

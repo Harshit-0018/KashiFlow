@@ -2,6 +2,8 @@
 
 **Working name — KashiFlow** · Harshit Singh · Self Project · 1 January 2027
 
+**Phase 2 update.** The collection tools now include a bilingual field log, observation and context imports, SQLite storage, historical city and site profiles, map and weather collectors and a queue label export. The field study, predictive models and prospective trial remain open. The backlog below describes the original development sequence.
+
 ## One decision for the first release
 
 At five-minute intervals, choose **at most one approach to check** for a new sustained vehicle queue in the next 15 minutes. A reviewer can accept, dismiss or mark a suggestion as unverifiable. The first user is the project evaluator replaying a past evening. A future local operator would require a separate shadow trial.
@@ -36,7 +38,7 @@ The question for this project is whether **parking and pedestrian signals improv
 ### Data templates in the repository
 
 - `data/observations.csv` uses ISO 8601 timestamps with +05:30 on five-minute boundaries. Sites are god, gir, mai or son. Approach and marker version are fixed identifiers. Queue values are 0, 1 or unknown. Access is open, restricted or unknown for the observed class. Context is ordinary, ghat, parking, access_change, festival or unknown. Source is manual, approved_aggregate or synthetic. Separate sources into different files. Keep context annotations out of model inputs unless verified as known at t.
-- `data/context.csv` is a proposed event log. Use a unique event ID, site code, kind, occurred/known/expiry timestamps in IST, verification state and source reference. Include ben and das for the two context sites. The label utility processes only observations. Context joins belong to the next phase.
+- `data/context.csv` is a proposed event log. Use a unique event ID, site code, kind, occurred/known/expiry timestamps in IST, verification state and source reference. Include ben and das for the two context sites. The label utility processes only observations. The collection CLI imports verified events and checks their availability at a cutoff. Predictive feature joins remain future work.
 - `data/sites.geojson` is a map of approximate study anchors. Fieldwork must replace these with surveyed observation points before operational testing.
 
 ## Engineering backlog
