@@ -1,4 +1,4 @@
-"""Optional Playwright smoke tests for all three local HTML files."""
+"""Optional Playwright smoke tests for all four local HTML files."""
 
 import json
 import os
@@ -119,4 +119,31 @@ with sync_playwright() as p:
         assert not errors, errors
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         print("Atlas passed", w)
+    b.close()
+
+with sync_playwright() as p:
+    b = launch(p)
+    for width in (1340, 390):
+        page = b.new_page(viewport={"width": width, "height": 940})
+        errors = []
+        page.on("pageerror", lambda e, log=errors: log.append(str(e)))
+        page.goto(Path("Forecast.html").resolve().as_uri())
+        assert not errors, errors
+        assert page.locator("#date option").count() == 29
+        assert page.locator("#plot polygon").count() > 0
+        assert "Ridge" in page.inner_text("#errors .best")
+        assert "4.37" in page.inner_text("#errors .best")
+        page.select_option("#date", "2019-10-06")
+        assert "Sunday" in page.inner_text("#dayTitle")
+        page.locator("#time").press("Home")
+        assert page.input_value("#time") == "0"
+        page.click("#plot")
+        assert int(page.input_value("#time")) > 0
+        page.click("#worst")
+        assert page.evaluate(
+            "rows.every(r=>Math.abs(r[1]-r[2])<=Math.abs(rows[slider.value][1]-rows[slider.value][2]))"
+        )
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert not errors, errors
+        print("Forecast passed", width)
     b.close()

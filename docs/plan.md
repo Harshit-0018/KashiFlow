@@ -2,7 +2,7 @@
 
 **Working name — KashiFlow** · Harshit Singh · Self Project · 1 January 2027
 
-**Phases 2B and 3 update.** The project now includes a directed network, an offline historical traffic atlas, a chronological comparison of hourly baselines, field coverage checks and optional attended TomTom sampling. No live provider reading has been verified. The collection tools now include a bilingual field log, observation and context imports, SQLite storage, historical city and site profiles, map and weather collectors and a queue label export. The field study, 15-minute queue model and prospective trial remain open. The backlog below describes the original development sequence.
+**Phase 4 update.** The project now includes an offline forecast replay using 2019 route estimates. Separate field code compares logistic regression and boosted trees with review policies on five-minute observations. It is waiting for local field data. Live verification remains on hold. The backlog below describes the original development sequence.
 
 ## One decision for the first release
 
@@ -38,7 +38,7 @@ The question for this project is whether **parking and pedestrian signals improv
 ### Data templates in the repository
 
 - `data/observations.csv` uses ISO 8601 timestamps with +05:30 on five-minute boundaries. Sites are god, gir, mai or son. Approach and marker version are fixed identifiers. Queue values are 0, 1 or unknown. Access is open, restricted or unknown for the observed class. Context is ordinary, ghat, parking, access_change, festival or unknown. Source is manual, approved_aggregate or synthetic. Separate sources into different files. Keep context annotations out of model inputs unless verified as known at t.
-- `data/context.csv` is a proposed event log. Use a unique event ID, site code, kind, occurred/known/expiry timestamps in IST, verification state and source reference. Include ben and das for the two context sites. The label utility processes only observations. The collection CLI imports verified events and checks their availability at a cutoff. Predictive feature joins remain future work.
+- `data/context.csv` is a proposed event log. Use a unique event ID, site code, kind, occurred/known/expiry timestamps in IST, verification state and source reference. Include ben and das for the two context sites. The label utility processes only observations. The collection CLI imports verified events and checks their availability at a cutoff. Phase 4 joins active verified reports to decision times using the recorded receipt timestamp.
 - `data/sites.geojson` is a map of approximate study anchors. Fieldwork must replace these with surveyed observation points before operational testing.
 
 ## Engineering backlog

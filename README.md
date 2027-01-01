@@ -2,7 +2,9 @@
 
 **Self Project · Harshit Singh**  
 Traffic queue early warning for the approaches to Varanasi’s old city  
-**Phases 2B and 3** · Explore historical traffic, inspect the road network, collect independent queue observations and optionally sample current traffic on a confirmed Freemium account. Live TomTom coverage and 15-minute queue predictions remain unverified.
+**Phase 4** · Replay historical 15-minute forecasts and evaluate queue-warning policies offline. Live TomTom verification remains on hold. The field evaluation is waiting for independent observations.
+
+[Forecast replay](Forecast.html) · [Model results and methods](docs/forecast.md) · [Machine-readable results](reference/forecast.json)
 
 [Traffic dashboard](Traffic.html) · [Network and baseline analysis](docs/analysis.md) · [TomTom setup](docs/tomtom.md)
 
@@ -22,6 +24,26 @@ The [local mobility handbook](https://sustainablecitieschallenge.org/sites/defau
 
 The first paired study covers **Girjaghar and Godowlia**. Benia Bagh parking and Dashashwamedh Ghat provide possible advance signals. Maidagin and Sonarpura Road are expansion sites. Points are approximate. Dashed links show relationships to test. The river is schematic. This map provides no routing or live traffic advice.
 
+## What can we predict 15 minutes at a time?
+
+Download [Forecast.html](Forecast.html) using **Download raw file** and open it locally. Choose a test date, inspect the forecast against the archive or jump to the biggest miss. The chart works offline.
+
+[![Forecast replay for Varanasi with the 5 October 2019 forecast, archive estimates and error table](assets/forecast.jpg)](Forecast.html)
+
+Across **2,515 held-out quarters on 29 dates**, Ridge predicted the citywide extra travel time with a mean absolute error of **4.37 percentage points**. XGBoost scored 4.39, the last interval 5.59 and the historical hour of day 5.85. The [study](docs/forecast.md) includes time splits, uncertainty, high-delay classification and feature comparisons. These results describe sampled route estimates from 2019.
+
+The [separate queue evaluator](src/queue_model.py) tests whether local history, parking reports and pedestrian dispersal can help a reviewer pick one approach every five minutes. It enforces receipt times, a 15-minute cooldown and one match per queue. Actual queue accuracy remains unknown until timely field observations arrive.
+
+With Python 3.12 in a virtual environment, run the following from the project root.
+
+```sh
+python -m pip install -r requirements-ml.txt
+python -m src.forecast
+python -m src.forecast --at 2019-10-05T18:00
+python -m src.collect init
+python -m src.queue_model
+```
+
 ## Interactive traffic atlas
 
 Download [Traffic.html](Traffic.html) with GitHub’s **Download raw file** button. Open the file in your browser. Choose an hour to compare approaches, switch to the weekday heatmap, or select a mapped junction to inspect network distances. All historical views work offline without API keys.
@@ -32,7 +54,7 @@ The [network](reference/streets.json) uses © [OpenStreetMap contributors](https
 
 ## Current traffic checks
 
-Follow the [Freemium setup guide](docs/tomtom.md) before any TomTom request. The local sampler asks for a hidden key, enforces rolling limits and stops on the first provider failure. By default it stores attempt metadata only. No cloud schedule is enabled. Use the field log for ground truth.
+**On hold pending an API key.** No live requests are required for Phase 4. Follow the [Freemium setup guide](docs/tomtom.md) before any TomTom request. The local sampler asks for a hidden key, enforces rolling limits and stops on the first provider failure. By default it stores attempt metadata only. No cloud schedule is enabled. Use the field log for ground truth.
 
 ```sh
 python3 -m src.live --usage
@@ -47,6 +69,7 @@ Across **137,592 historical route queries on 143 dates in 2019**, the largest ex
 
 | Source | Included evidence | Use |
 |---|---:|---|
+| [Quarter-hour archive](reference/city_quarter.csv) | 13,210 observed quarters | Evaluate next-interval forecasts |
 | [City history](reference/city_hour.csv) | 3,362 date-hour groups | Establish historical patterns |
 | [Pilot vicinity](reference/site_hour.csv) | 12,763 queries with an endpoint near a study site | Explore six overlapping catchments |
 | [Survey counts](reference/surveys.csv) | 140 category counts from two reports | Review historic traffic composition |
@@ -85,6 +108,8 @@ At five-minute intervals, record whether a vehicle queue reaches the same upstre
 
 ## Run the tests
 
+Install the Phase 4 packages above before running the full suite. TomTom tests use local fixtures.
+
 ```sh
 python3 -m unittest discover -s tests -v
 node --test tests/scenario.test.js
@@ -98,4 +123,4 @@ Use Node.js 20+ for the scenario tests. With Python Playwright and Chromium inst
 - [Varanasi strategy](docs/plan.md) — Field protocol, technical architecture, GitHub backlog and promotion criteria.
 - [Original Bengaluru repository](https://github.com/kashishrai12/gridlock-oracle) · [Flipkart results](https://stories.flipkart.com/announcement/flipkart-and-bengaluru-traffic-police-bring-ai-innovators-together-to-tackle-the-citys-traffic-challenges)
 
-KashiFlow is an independent personal project. It has no official connection to Flipkart, the winning team, police or municipal agencies. All study outcomes remain unverified until local observations are collected.
+KashiFlow is an independent personal project. It has no official connection to Flipkart, the winning team, police or municipal agencies. Queue-warning performance and any impact on real journeys remain unverified.
