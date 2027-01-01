@@ -182,17 +182,14 @@ def main():
         sub.add_parser(name).add_argument("file",type=Path)
     sub.add_parser("export").add_argument("--folder",type=Path,default=Path("private/export"))
     sub.add_parser("active").add_argument("cutoff")
-    sub.add_parser("preview").add_argument("site",choices=["gir","god","mai","son"])
+    preview = sub.add_parser("preview")
+    preview.add_argument("site", choices=["gir","god","mai","son"])
+    preview.add_argument("--freemium",action="store_true")
     args = parser.parse_args()
     c = args.command
     if c == "preview":
-        try:
-            print(json.dumps(feeds.preview(args.site)))
-            return 0
-        except Exception as e:
-            # Never print a credential-bearing request or a provider response.
-            print(f"TomTom preview unavailable ({type(e).__name__}). Check key, coverage and quota.",file=sys.stderr)
-            return 1
+        from .live import session
+        return session([args.site], 1, args.freemium, False)
     db = connect(args.db)
     try:
         if c == "status":

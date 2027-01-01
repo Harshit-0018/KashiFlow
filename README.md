@@ -2,7 +2,9 @@
 
 **Self Project · Harshit Singh**  
 Traffic queue early warning for the approaches to Varanasi’s old city  
-**Phase 2 · Data collection** — Verified historical aggregates, a SQLite pipeline and a mobile observation form. No live queue prediction or measured traffic reduction.
+**Phases 2B and 3** · Explore historical traffic, inspect the road network, collect independent queue observations and optionally sample current traffic on a confirmed Freemium account. Live TomTom coverage and 15-minute queue predictions remain unverified.
+
+[Traffic dashboard](Traffic.html) · [Network and baseline analysis](docs/analysis.md) · [TomTom setup](docs/tomtom.md)
 
 [Traffic data sources](docs/sources.md) · [Collection guide](docs/collection.md) · [Field log](FieldLog.html) · [Project plan](docs/plan.md)
 
@@ -19,6 +21,23 @@ The [local mobility handbook](https://sustainablecitieschallenge.org/sites/defau
 [Open the geographic map](data/sites.geojson) · [Review coordinate sources](docs/plan.md#map-provenance)
 
 The first paired study covers **Girjaghar and Godowlia**. Benia Bagh parking and Dashashwamedh Ghat provide possible advance signals. Maidagin and Sonarpura Road are expansion sites. Points are approximate. Dashed links show relationships to test. The river is schematic. This map provides no routing or live traffic advice.
+
+## Interactive traffic atlas
+
+Download [Traffic.html](Traffic.html) with GitHub’s **Download raw file** button. Open the file in your browser. Choose an hour to compare approaches, switch to the weekday heatmap, or select a mapped junction to inspect network distances. All historical views work offline without API keys.
+
+[![KashiFlow travel-time dashboard showing the old-city network and evening approach ranking](assets/atlas.jpg)](Traffic.html)
+
+The [network](reference/streets.json) uses © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0. It contains 705 junction nodes and 8,581 directed links. The [holdout study](docs/analysis.md) compares three citywide hourly baselines on 655 comparable hours. The hour-of-day reference averaged 4.70 percentage points of absolute error. The map combines 2019 area estimates and a 2027 street snapshot. It does not show live road conditions.
+
+## Current traffic checks
+
+Follow the [Freemium setup guide](docs/tomtom.md) before any TomTom request. The local sampler asks for a hidden key, enforces rolling limits and stops on the first provider failure. By default it stores attempt metadata only. No cloud schedule is enabled. Use the field log for ground truth.
+
+```sh
+python3 -m src.live --usage
+python3 -m src.quality
+```
 
 ## What the historical data shows
 
@@ -71,7 +90,7 @@ python3 -m unittest discover -s tests -v
 node --test tests/scenario.test.js
 ```
 
-Use Node.js 20+ for the scenario tests. The standalone HTML embeds the scenario logic and map. After editing them, run `python3 build.py` with Pandoc available to refresh the report.
+Use Node.js 20+ for the scenario tests. With Python Playwright and Chromium installed, run `python3 scripts/browser_checks.py` for desktop and mobile checks. Set CHROMIUM_PATH only if using a separate executable. Run `python3 -m src.network` and `python3 -m src.analysis` to reproduce the graph export and offline atlas. The standalone HTML embeds the scenario logic and map. After editing them, run `python3 build.py` with Pandoc available to refresh the report.
 
 ## Research and roadmap
 

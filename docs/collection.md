@@ -49,9 +49,9 @@ python3 -m src.collect active 2027-01-01T18:00:00+05:30
 
 The example cutoff intentionally returns no events imported later. Active filters by observed start, exclusive expiry, verification, first-known time and local receipt time. Record scheduled events separately from actual activation. Offline batch imports can supply outcomes, but they cannot claim a live alert was possible before the file was received.
 
-## 5 · Optional traffic preview
+## 5 · Optional traffic check
 
-`python3 -m src.collect preview gir` requests one TomTom nearest segment only if TOMTOM_API_KEY is present in the environment. Use only with authorised free quota. It prints the result without inserting it in SQLite. It does not log credentials, retry a charged endpoint or run automatically. The test suite uses a fixture for this provider. Coverage at the four proposed markers remains unverified.
+Review [TomTom setup and spending controls](tomtom.md). After confirming the account is on Freemium, `python3 -m src.live --freemium --sites gir` prompts privately for a key and checks one segment. The legacy command `python3 -m src.collect preview gir --freemium` uses the same guards. No credentials are needed for `python3 -m src.quality` or the [offline traffic atlas](analysis.md).
 
 ## Reproduce public data extracts
 

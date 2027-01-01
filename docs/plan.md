@@ -2,7 +2,7 @@
 
 **Working name — KashiFlow** · Harshit Singh · Self Project · 1 January 2027
 
-**Phase 2 update.** The collection tools now include a bilingual field log, observation and context imports, SQLite storage, historical city and site profiles, map and weather collectors and a queue label export. The field study, predictive models and prospective trial remain open. The backlog below describes the original development sequence.
+**Phases 2B and 3 update.** The project now includes a directed network, an offline historical traffic atlas, a chronological comparison of hourly baselines, field coverage checks and optional attended TomTom sampling. No live provider reading has been verified. The collection tools now include a bilingual field log, observation and context imports, SQLite storage, historical city and site profiles, map and weather collectors and a queue label export. The field study, 15-minute queue model and prospective trial remain open. The backlog below describes the original development sequence.
 
 ## One decision for the first release
 
