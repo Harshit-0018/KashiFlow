@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KashiFlow · Varanasi traffic study</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+:root{--ink:#173b37;--green:#086a60;--paper:#fbfaf6;--rule:#d6dfd8;--dim:#526761;--rust:#9d471d}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.57 system-ui,sans-serif}
+main,nav,footer{width:min(1140px,92%);margin:auto}
+header{position:sticky;top:0;background:var(--paper);z-index:2;border-bottom:1px solid var(--rule)}
+nav,nav div,.line,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:18px}
+nav{padding:16px 0}nav a{font-weight:600;font-size:14px;text-decoration:none;color:var(--ink)}
+a{color:var(--green);text-underline-offset:3px}a:hover{color:var(--rust)}
+.brand{font: bold 26px Georgia,serif;letter-spacing:-1px}.brand span{color:var(--green)}
+.hero{padding:44px 0 26px}.kicker{font-size:12px;letter-spacing:1.7px;font-weight:750;text-transform:uppercase;color:var(--green)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.035em}
+.hero h1{font-size:clamp(38px,5vw,69px);margin:10px 0 13px}.hero p{font-size:18px;max-width:840px;color:var(--dim)}
+.demo{display:grid;grid-template-columns:1.18fr 1fr;background:white;border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.map{background:#f7f7ef;display:grid;place-items:center}.map svg{width:100%;height:auto}
+.controls{padding:25px 30px;border-left:1px solid var(--rule)}
+.badge{font-size:11px;font-weight:bold;letter-spacing:1.35px;color:var(--rust);text-transform:uppercase}
+select{width:100%;margin:12px 0 9px;padding:10px;background:white;border:1px solid #acbbb3;color:var(--ink);border-radius:7px;font:600 17px system-ui}
+#detail{min-height:48px;font-size:15px;color:var(--dim)}input{width:100%;accent-color:var(--green);margin:10px 0 15px}
+.line,.row{font-size:14px;font-weight:600}.line{margin-top:12px}
+#pick{font:27px Georgia,serif;letter-spacing:-.4px;margin-bottom:10px}
+.track{background:#ebefeb;height:6px;border-radius:10px;overflow:hidden;margin:4px 0 8px;display:flex}
+.track span{background:#9bafa8}.track b{background:#c4622b}
+small{font-size:13px;display:block;line-height:1.5;color:var(--dim)}
+.note{margin-top:14px}.note b{color:var(--rust)}.caption{padding:13px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:27px 0 10px;background:var(--ink);color:#fff;border-radius:14px;padding:27px}
+.stats div{padding:0 28px;border-left:1px solid #4a6d67}.stats div:first-child{border:none}
+.stats strong{display:block;font:38px Georgia,serif;color:#ffdbab;margin-bottom:8px}
+.stats small{color:#e6efec;font-size:15px}
+article{max-width:920px;margin:54px auto;padding-top:25px;border-top:1px solid var(--rule);font-size:17px;line-height:1.7}
+article h1{font-size:clamp(34px,4.4vw,52px);margin:15px 0 24px}h2{font-size:32px;margin:38px 0 16px}h3{margin:24px 0 8px;font-size:20px}
+article p,article li{margin:0 0 15px}article p,article li{color:#2b4743}article strong{color:#153632}
+.scroll{overflow-x:auto;margin:17px 0 22px}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;background:white}
+td,th{padding:13px 15px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}td:first-child{min-width:138px;font-weight:600}
+th{background:#e2eee8}code{font-size:.88em;background:#ebefeb;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding:20px 0 40px;font-size:14px}
+@media(max-width:850px){.demo{grid-template-columns:1fr}.controls{border:0;border-top:1px solid var(--rule)}.stats{padding:20px}.stats div{padding:0 13px}.stats strong{font-size:32px}}
+@media(max-width:580px){.hero{padding-top:25px}.hero p,article{font-size:16px}nav div{gap:12px}nav a{font-size:12px}.brand{font-size:22px}.controls{padding:17px}.stats{grid-template-columns:1fr;gap:20px}.stats div{padding:0;border:none}.stats strong{font-size:27px}article{margin:30px auto}h2{font-size:27px}td,th{padding:10px;min-width:145px}ul,ol{padding-left:21px}}
+@media print{header{position:static}nav div{display:none}article{break-before:page;font-size:11pt}h2,h3{break-after:avoid}tr,.demo,.stats{break-inside:avoid}.scroll{overflow:visible}table{font-size:9pt}.demo{display:grid;grid-template-columns:1fr 1fr}.controls{padding:10px}*{print-color-adjust:exact}}
+</style></head>
+<body id="top"><header><nav><a class="brand" href="#top">Kashi<span>Flow</span></a><div><a href="#demo">Pilot map</a><a href="#winner">Winner audit</a><a href="#plan">Build plan</a></div></nav></header>
+<main>
+<section class="hero"><div class="kicker">Varanasi traffic &nbsp; / &nbsp; Self Project &nbsp; / &nbsp; Harshit Singh</div>
+<h1>Which approach will queue next?</h1>
+<p>At the edge of Varanasi’s old city, a parking queue or a surge of people leaving the ghats may affect nearby roads. Can we spot a new vehicle queue 15 minutes ahead with only one location to check?</p></section>
+<section class="demo" id="demo">
+<div class="map">{{MAP}}</div>
+<div class="controls">
+<div class="badge">Scenario lab &nbsp; · &nbsp; Synthetic data</div>
+<select id="scenario" aria-label="Choose a report"></select><p id="detail"></p>
+<div class="line"><label for="age">Time since report</label><output for="age" id="minutes"></output></div>
+<input type="range" id="age" min="0" max="60" step="5" value="0">
+<div aria-live="polite"><div id="pick"></div><div id="bars"></div></div>
+<small class="note">Gray shows the base score. <b>Orange shows the extra weight of the report</b>, which halves every 15 minutes in this example. These invented scores rank checks. They do not estimate probabilities.</small>
+<noscript>Enable JavaScript to compare scenarios. The study and roadmap below work without it.</noscript>
+</div></section>
+<small class="caption">Approximate sites and schematic river. Dashed links are hypotheses. This demo provides no live traffic or routing advice. <a href="#map-provenance">Map sources</a></small>
+<section class="stats"><div><strong>97 of 545</strong><small>incidents flagged in Gridlock Oracle’s Bengaluru backtest</small></div><div><strong>28 of 57</strong><small>closures caught at that threshold, leaving 29 missed</small></div><div><strong>0 field days</strong><small>in this Varanasi starter. All local outcomes still need testing.</small></div></section>
+<article id="winner"><div class="kicker">01 &nbsp; / &nbsp; Bengaluru code review</div>{{winner}}</article>
+<article id="plan"><div class="kicker">02 &nbsp; / &nbsp; Varanasi strategy</div>{{plan}}</article>
+</main><footer><span>KashiFlow · Independent study · January 2027</span><a href="#top">Back to top ↑</a></footer>
+<script>
+{{SCRIPT}}
+const el = id => document.getElementById(id);
+const select=el('scenario'), age=el('age');
+for(const [key,scenario] of Object.entries(scenarios)) select.add(new Option(scenario.title,key));
+function update(){
+  const key=select.value;
+  const ranked=ranking(key,Number(age.value));
+  el('minutes').textContent=age.value+' min';
+  el('detail').textContent=scenarios[key].detail;
+  el('pick').textContent='First check · '+ranked[0].name;
+  el('bars').innerHTML=ranked.map(r=>'<div class="row"><span>'+r.name+'</span><span>'+r.score.toFixed(1)+'</span></div><div class="track"><span style="width:'+r.base/0.7+'%"></span><b style="width:'+r.lift/0.7+'%"></b></div>').join('');
+  for(const id of [...Object.keys(names),'ben','das']){
+    const point=el(id);
+    point.style.stroke=id===ranked[0].id?'#053c37':id===scenarios[key].source?'#d47a44':'white';
+    point.style.strokeWidth=id===ranked[0].id||id===scenarios[key].source?'6':'3';
+  }
+}
+select.onchange=age.oninput=update;update();
+</script></body></html>
