@@ -2,6 +2,8 @@
 
 **Working name — KashiFlow** · Harshit Singh · Self Project · 2 January 2027
 
+**Phase 6 update.** The React and Leaflet dashboard combines historical traffic, archived forecasts and two simulated studies. The FastAPI version adds an append-only local review journal. The portable preview retains reviews for one page session. Live traffic verification and real-world trials remain on hold.
+
 **Phase 5 update.** The project tests directional queue signals on five-minute readings and fits Hawkes models separately to precise event times. The public experiment uses simulations with known effects and independent-road controls. Both field studies await observations.
 
 **Phase 4 update.** The project now includes an offline forecast replay using 2019 route estimates. Separate field code compares logistic regression and boosted trees with review policies on five-minute observations. It is waiting for local field data. Live verification remains on hold. The backlog below describes the original development sequence.
@@ -59,7 +61,7 @@ The week estimates cover development effort for one person. Collection can run l
 
 **Architecture.** The form writes local CSV. A Python ingestion job validates timestamps and loads SQLite. A feature job reads only records available at each cutoff. It sends a baseline or fitted score to the ranking policy. The API serves the recorded decision and evidence to the replay UI. An append-only review log stores confirmation separately from model features. The offline starter needs no server, paid feed or API key.
 
-**Proposed API.** `GET /replay?at=...` returns observations, restrictions, age and source. `GET /watch?at=...&limit=1` returns the approach, score type, top reasons, model version and any abstention reason. `POST /reviews` accepts a decision ID, timestamp and verification result. Keep the API private during field evaluation.
+**Local replay API.** `GET /api/replay?at=18:20` returns simulated observations, restrictions and report ages. `GET /api/watch?at=18:20&limit=1` returns the ranked approaches, evidence, policy version and any abstention reason. The outcome is retrieved separately. `POST /api/reviews` stores the decision ID, verdict and optional note with a server timestamp. Keep the server local.
 
 ## Model and evaluation contract
 

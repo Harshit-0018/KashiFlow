@@ -298,6 +298,10 @@ def main():
     report, replay = run(read())
     content = json.dumps(report, indent=2, allow_nan=False)
     Path("reference/forecast.json").write_text(content + "\n", encoding="utf8")
+    Path("reference/replay.json").write_text(
+        json.dumps(replay, separators=(",", ":"), allow_nan=False) + "\n",
+        encoding="utf8",
+    )
     template = Path("src/forecast.html").read_text(encoding="utf8")
     Path("Forecast.html").write_text(
         template.replace("__REPORT__", content).replace(

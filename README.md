@@ -2,7 +2,36 @@
 
 **Self Project · Harshit Singh**  
 Traffic queue early warning for the approaches to Varanasi’s old city  
-**Phase 5** · Explore how queues at one junction might help predict another. The new cascade experiment uses simulations. Local queue validation awaits paired observations. TomTom verification remains on hold.
+**Phase 6** · Explore historical Varanasi traffic, replay travel-time forecasts and investigate simulated queue warnings in one responsive React dashboard.
+
+[**Download the offline dashboard**](https://github.com/Harshit-0018/KashiFlow/raw/refs/heads/main/Dashboard.html) · [90-second walkthrough](docs/dashboard.md) · [API and setup](docs/dashboard.md#api)
+
+[![KashiFlow dashboard with an interactive map of Varanasi, junction rankings, travel-time estimates and hourly playback](assets/dashboard.jpg)](Dashboard.html)
+
+Open the downloaded **Dashboard.html** in a browser. The file includes the street network, fonts and public data. No accounts, API keys or build steps are required. Try **Incident replay → 18:20 → Reveal next 15 minutes** to inspect a missed queue.
+
+| View | What to explore | Evidence |
+|---|---|---|
+| Network | Hourly playback, six anchors, four ranked approaches and CSV export | 137,592 route queries from 2019 and an archived OpenStreetMap graph |
+| Forecasts | Compare Ridge with the archive and find each day’s biggest miss | 2,515 held-out 15-minute intervals |
+| Cascade lab | Reverse the assumed influence and compare it with a shared rush hour | Controlled Hawkes simulations |
+| Incident replay | Inspect ranking reasons, reveal outcomes, review decisions and export summaries | Nine scripted decisions with a single review slot |
+
+**Field status** · Live verification is on hold. Local queue prediction needs independent observations. All simulated results are labeled.
+
+## Run the full stack locally
+
+Use Python 3.12 in a virtual environment and Node.js 22 or 24. The local app adds a FastAPI backend and persistent SQLite review history. Portable reviews last until reload.
+
+```sh
+python -m pip install -r requirements-dashboard.txt
+npm --prefix web ci --no-fund --no-audit
+npm --prefix web start
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The dashboard uses no paid services or remote map tiles. See [the client](web/src/main.jsx), [API](src/server.py), [decision rules](src/console.py) and [integration tests](scripts/console_checks.py).
+
+## Research and technical reports
 
 [Cascade experiment](Cascade.html) · [Methods and results](docs/cascade.md) · [Simulated benchmarks](reference/cascade.json)
 
@@ -122,14 +151,16 @@ At five-minute intervals, record whether a vehicle queue reaches the same upstre
 
 ## Run the tests
 
-Install the Phase 4 packages above before running the full suite. TomTom tests use local fixtures.
+Install both Python requirement files and the web dependencies above before running the full suite. TomTom tests use local fixtures.
 
 ```sh
 python3 -m unittest discover -s tests -v
 node --test tests/scenario.test.js
+npm --prefix web test
+npm --prefix web run build
 ```
 
-Use Node.js 20+ for the scenario tests. With Python Playwright and Chromium installed, run `python3 scripts/browser_checks.py` for desktop and mobile checks. Set CHROMIUM_PATH only if using a separate executable. Run `python3 -m src.network` and `python3 -m src.analysis` to reproduce the graph export and offline atlas. The standalone HTML embeds the scenario logic and map. After editing them, run `python3 build.py` with Pandoc available to refresh the report.
+Use Node.js 20+ for the scenario tests. With Python Playwright and Chromium installed, run `python3 scripts/browser_checks.py` and `python -m scripts.console_checks` for desktop and mobile checks. Set CHROMIUM_PATH only if using a separate executable. Run `python3 -m src.network` and `python3 -m src.analysis` to reproduce the graph export and offline atlas. The standalone HTML embeds the scenario logic and map. After editing them, run `python3 build.py` with Pandoc available to refresh the report.
 
 ## Research and roadmap
 

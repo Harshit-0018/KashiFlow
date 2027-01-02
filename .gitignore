@@ -15,3 +15,6 @@ labelled*.csv
 *.csv.gz
 !data/observations.csv
 !data/context.csv
+
+web/node_modules/
+web/dist/
