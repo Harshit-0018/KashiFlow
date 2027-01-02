@@ -2,7 +2,9 @@
 
 **Self Project · Harshit Singh**  
 Traffic queue early warning for the approaches to Varanasi’s old city  
-**Phase 4** · Replay historical 15-minute forecasts and evaluate queue-warning policies offline. Live TomTom verification remains on hold. The field evaluation is waiting for independent observations.
+**Phase 5** · Explore how queues at one junction might help predict another. The new cascade experiment uses simulations. Local queue validation awaits paired observations. TomTom verification remains on hold.
+
+[Cascade experiment](Cascade.html) · [Methods and results](docs/cascade.md) · [Simulated benchmarks](reference/cascade.json)
 
 [Forecast replay](Forecast.html) · [Model results and methods](docs/forecast.md) · [Machine-readable results](reference/forecast.json)
 
@@ -24,6 +26,16 @@ The [local mobility handbook](https://sustainablecitieschallenge.org/sites/defau
 
 The first paired study covers **Girjaghar and Godowlia**. Benia Bagh parking and Dashashwamedh Ghat provide possible advance signals. Maidagin and Sonarpura Road are expansion sites. Points are approximate. Dashed links show relationships to test. The river is schematic. This map provides no routing or live traffic advice.
 
+## Can a queue at Girjaghar give Godowlia an early warning?
+
+Download [Cascade.html](Cascade.html) using **Download raw file** and open it offline. Compare a simulated link with two roads that simply share a rush hour. Swap the direction and move the time slider to see how the effect fades.
+
+[![KashiFlow synthetic experiment comparing planted and fitted effects for two roads](assets/cascade.jpg)](Cascade.html)
+
+In the 365-day linked simulation, the network model detected the planted direction and outperformed both hourly and same-road models on 73 test days. It overestimated the half-life at 30 minutes versus the planted 15. The shorter study and both independent-road controls showed no reliable improvement.
+
+The [five-minute evaluator](src/cascade.py) uses confirmed queue onsets, parking and dispersal reports. The [continuous Hawkes study](src/hawkes.py) needs separately verified event times. Neither has established real propagation between Varanasi junctions. See the [study guide](docs/cascade.md) for the evidence needed before field testing.
+
 ## What can we predict 15 minutes at a time?
 
 Download [Forecast.html](Forecast.html) using **Download raw file** and open it locally. Choose a test date, inspect the forecast against the archive or jump to the biggest miss. The chart works offline.
@@ -42,6 +54,8 @@ python -m src.forecast
 python -m src.forecast --at 2019-10-05T18:00
 python -m src.collect init
 python -m src.queue_model
+python -m src.cascade --demo
+python -m src.cascade
 ```
 
 ## Interactive traffic atlas

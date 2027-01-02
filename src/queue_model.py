@@ -262,7 +262,7 @@ def evaluate(sets):
     return scores
 
 
-def backtest(db, source="manual"):
+def backtest(db, source="manual", *, experiment=None):
     if source not in ("manual", "approved_aggregate"):
         raise ValueError("Choose a field source")
     db.row_factory = sqlite3.Row
@@ -324,6 +324,9 @@ def backtest(db, source="manual"):
             )
     if not any(r["y"] is not None for r in sets["test"]):
         return dict(result, reason="Need a complete test outcome")
+    if experiment is not None:
+        result.update(experiment(sets, records, events))
+        return result
     result.update(
         status="exploratory_replay",
         policies=evaluate(sets),

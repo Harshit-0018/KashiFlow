@@ -1,6 +1,8 @@
 # From an offline demo to a credible Varanasi pilot
 
-**Working name — KashiFlow** · Harshit Singh · Self Project · 1 January 2027
+**Working name — KashiFlow** · Harshit Singh · Self Project · 2 January 2027
+
+**Phase 5 update.** The project tests directional queue signals on five-minute readings and fits Hawkes models separately to precise event times. The public experiment uses simulations with known effects and independent-road controls. Both field studies await observations.
 
 **Phase 4 update.** The project now includes an offline forecast replay using 2019 route estimates. Separate field code compares logistic regression and boosted trees with review policies on five-minute observations. It is waiting for local field data. Live verification remains on hold. The backlog below describes the original development sequence.
 

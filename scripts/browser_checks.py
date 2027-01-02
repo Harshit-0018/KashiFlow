@@ -1,4 +1,4 @@
-"""Optional Playwright smoke tests for all four local HTML files."""
+"""Optional Playwright smoke tests for all five local HTML files."""
 
 import json
 import os
@@ -146,4 +146,38 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors, errors
         print("Forecast passed", width)
+    b.close()
+
+with sync_playwright() as p:
+    b = launch(p)
+    for width in (1340, 390, 320):
+        page = b.new_page(viewport={"width": width, "height": 940})
+        errors = []
+        page.on("pageerror", lambda e, log=errors: log.append(str(e)))
+        page.on(
+            "request",
+            lambda req, log=errors: (
+                log.append(req.url) if req.url.startswith("http") else None
+            ),
+        )
+        page.goto(Path("Cascade.html").resolve().as_uri())
+        assert "Synthetic" in page.locator("header").text_content()
+        assert page.locator("#chart polyline").count() == 2
+        assert page.inner_text("#verdict") == "Gain in this simulation"
+        assert "580 m" in page.inner_text("#distance")
+        page.locator("#age").press("End")
+        assert "90 min" in page.inner_text("#rate")
+        page.click("#swap")
+        assert page.inner_text("#from") == "Godowlia"
+        assert "302 m" in page.inner_text("#distance")
+        assert page.inner_text("#truth") == "0.000"
+        page.select_option("#days", "120")
+        assert page.inner_text("#verdict") == "No reliable gain"
+        page.select_option("#scenario", "independent")
+        page.click("#swap")
+        assert page.inner_text("#planted") == "None"
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert not errors, errors
+        print("Cascade study passed", width)
+        page.close()
     b.close()
